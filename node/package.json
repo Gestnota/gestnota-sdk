@@ -1,0 +1,24 @@
+{
+  "name": "gestnota",
+  "version": "0.1.0",
+  "description": "SDK da API de NFS-e da Gestnota: emita nota fiscal de serviço de dentro do seu sistema.",
+  "keywords": ["nfse", "nfs-e", "nota fiscal", "nota fiscal de serviço", "emissor nacional", "gestnota"],
+  "homepage": "https://github.com/gestnota/gestnota-sdk/tree/main/node",
+  "repository": { "type": "git", "url": "git+https://github.com/gestnota/gestnota-sdk.git", "directory": "node" },
+  "bugs": "https://github.com/gestnota/gestnota-sdk/issues",
+  "license": "MIT",
+  "author": "Gestnota",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs",
+      "require": "./index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["index.cjs", "index.mjs", "index.d.ts", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" }
+}

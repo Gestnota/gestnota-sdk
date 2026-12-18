@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gestnota"
+version = "0.1.0"
+description = "SDK da API de NFS-e da Gestnota: emita nota fiscal de serviço de dentro do seu sistema."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Gestnota" }]
+keywords = ["nfse", "nfs-e", "nota fiscal", "nota fiscal de serviço", "emissor nacional", "gestnota"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://gestnota.com.br/"
+Source = "https://github.com/gestnota/gestnota-sdk"
+
+[tool.setuptools]
+packages = ["gestnota"]
+
+[tool.setuptools.package-data]
+gestnota = ["py.typed"]
