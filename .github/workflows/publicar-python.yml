@@ -1,0 +1,36 @@
+# Publica o pacote de Python no PyPI sem senha guardada: o PyPI confia neste repositório (publicação confiável).
+# Roda ao criar uma tag de versão (v0.1.1, v0.2.0...) ou à mão, em Actions. A tag tem de bater com a versão do pacote.
+name: Publicar Python
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Conferir a versão
+        run: |
+          versao=$(python -c "import re;print(re.search(r'\"(.+)\"', open('python/gestnota/_versao.py').read())[1])")
+          grep -q "^version = \"$versao\"" python/pyproject.toml
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME}" != "v$versao" ]; then
+            echo "A tag ${GITHUB_REF_NAME} não bate com a versão $versao do pacote." >&2
+            exit 1
+          fi
+      - name: Montar
+        run: |
+          python -m pip install --upgrade build==1.6.1
+          python -m build python --outdir dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
